@@ -1,0 +1,194 @@
+/* Scoped to the organisation app. Tailwind itself is loaded by the site stylesheet. */
+
+:root {
+  /* AIME Founding Palette */
+  --aime-arch: #61E9C8;
+  --aime-intel: #50BFFF;
+  --aime-mem: #B5A2FF;
+  --aime-ens: #F68BC9;
+  --aime-amber: #E58517;
+  --aime-danger: #DC3545;
+
+  /* Light Theme — Crisp Pearlescent Porcelain */
+  --canvas: #F6F8FC;
+  --canvas-radial-a: rgba(97, 233, 200, 0.11);
+  --canvas-radial-b: rgba(181, 162, 255, 0.1);
+  --canvas-radial-c: rgba(246, 139, 201, 0.08);
+  --surface: rgba(255, 255, 255, 0.96);
+  --surface-solid: #FFFFFF;
+  --surface-muted: #EDF2F8;
+  --border-subtle: rgba(15, 23, 42, 0.11);
+  --border-strong: rgba(15, 23, 42, 0.24);
+  --text-primary: #0B1320;
+  --text-secondary: #33435C;
+  --text-muted: #586A84;
+  --ring-track: rgba(15, 23, 42, 0.08);
+  --ring-tick: rgba(15, 23, 42, 0.24);
+  --ring-tick-major: rgba(15, 23, 42, 0.68);
+  --rosace-stroke: rgba(15, 23, 42, 0.22);
+  --icon-bg: #FFFFFF;
+  --icon-stroke: #0B1320;
+  --lens-bg: rgba(255, 255, 255, 0.97);
+  --shadow-instrument: 0 12px 32px -18px rgba(15, 23, 42, 0.16);
+}
+
+.dark {
+  /* Dark Theme — Deep Celestial Obsidian with crisp contrast */
+  --canvas: #060A12;
+  --canvas-radial-a: rgba(80, 191, 255, 0.1);
+  --canvas-radial-b: rgba(181, 162, 255, 0.11);
+  --canvas-radial-c: rgba(246, 139, 201, 0.07);
+  --surface: rgba(12, 19, 32, 0.96);
+  --surface-solid: #0C1320;
+  --surface-muted: #162238;
+  --border-subtle: rgba(226, 232, 240, 0.13);
+  --border-strong: rgba(226, 232, 240, 0.28);
+  --text-primary: #F5F8FD;
+  --text-secondary: #C2CFE4;
+  --text-muted: #8FA2BF;
+  --ring-track: rgba(226, 232, 240, 0.085);
+  --ring-tick: rgba(226, 232, 240, 0.24);
+  --ring-tick-major: rgba(226, 232, 240, 0.72);
+  --rosace-stroke: rgba(241, 245, 251, 0.26);
+  --icon-bg: #0D1525;
+  --icon-stroke: #F1F5FB;
+  --lens-bg: rgba(9, 15, 27, 0.97);
+  --shadow-instrument: 0 16px 40px -20px rgba(0, 0, 0, 0.72);
+  --aime-amber: #FBBF24;
+  --aime-danger: #FB7185;
+}
+
+.aime-os {
+  height: 100%;
+  min-height: 100%;
+  font-family: "Outfit", system-ui, -apple-system, sans-serif;
+  background-color: var(--canvas);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+.aime-canvas-bg {
+  background-color: var(--canvas);
+  background-image:
+    radial-gradient(58% 48% at 18% 12%, var(--canvas-radial-a), transparent 72%),
+    radial-gradient(52% 45% at 84% 18%, var(--canvas-radial-b), transparent 72%),
+    radial-gradient(48% 42% at 50% 92%, var(--canvas-radial-c), transparent 74%);
+}
+
+.aime-surface {
+  background-color: var(--surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-instrument);
+}
+
+.aime-glass {
+  background-color: var(--surface);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-instrument);
+}
+
+.aime-zone-transition {
+  transition:
+    flex-basis 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    height 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    min-height 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 260ms ease;
+}
+
+.aime-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle pearlescent keyframes bound strictly to real engine states */
+@keyframes aimePulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes aimeDashFlow {
+  from {
+    stroke-dashoffset: 160;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes aimeOrbitBreath {
+  0%, 100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.aime-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: aimePulse 1.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.aime-dash-flow {
+  animation: aimeDashFlow 2.8s linear infinite;
+}
+
+.aime-breath {
+  animation: aimeOrbitBreath 2.4s ease-in-out infinite;
+}
+
+.aime-transition-rotate {
+  transition: transform 680ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Respect user reduced motion preference and manual toggle */
+@media (prefers-reduced-motion: reduce) {
+  .aime-pulse,
+  .aime-dash-flow,
+  .aime-breath {
+    animation: none !important;
+  }
+  .aime-transition-rotate {
+    transition-duration: 0ms !important;
+  }
+}
+
+.reduced-motion .aime-pulse,
+.reduced-motion .aime-dash-flow,
+.reduced-motion .aime-breath {
+  animation: none !important;
+}
+
+.reduced-motion .aime-transition-rotate {
+  transition-duration: 0ms !important;
+}
+
+/* Clean custom scrollbars inside drawers */
+.aime-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.aime-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.aime-scroll::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+/* Mobile safe area spacing */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+.pt-safe {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}

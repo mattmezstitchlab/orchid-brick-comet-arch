@@ -1,0 +1,1 @@
+import{t as e}from"./transmit-CBqCy9Is.js";import{N as t,i as n}from"./index-CpKJv6Wn.js";var r=t(),i=function(){let{token:t}=n.useParams();return(0,r.jsx)(e,{token:t})};export{i as component};

@@ -1,0 +1,1 @@
+import{t as e}from"./atelier-C8GWoNAi.js";var t=e;export{t as component};

@@ -1,0 +1,1 @@
+import{n as e}from"./atelier-C8GWoNAi.js";import{N as t,n}from"./index-CpKJv6Wn.js";var r=t(),i=function(){let{kind:t}=n.useParams();return(0,r.jsx)(e,{kind:t})};export{i as component};
